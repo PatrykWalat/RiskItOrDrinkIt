@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Risk It Or Drink It</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<div class="app">
+    <div id="setup-screen" class="screen active">
+        <h1>Risk It Or Drink It</h1>
+        <p class="subtitle">Add players in turn order, then start the chaos.</p>
+
+        <div class="input-row">
+            <input id="player-input" type="text" placeholder="Enter player name">
+            <button id="add-player-btn">Add</button>
+        </div>
+
+        <div id="players-list"></div>
+
+        <p class="subtitle safety">18+ only. Any challenge can be skipped; no drinking or physical contact is required.</p>
+        <button id="start-game-btn" class="primary">Start Game</button>
+        <button id="manage-questions-btn" class="secondary">Add questions</button>
+    </div>
+
+    <div id="questions-screen" class="screen">
+        <h1>Add questions</h1>
+        <p class="subtitle">Custom questions are saved on this iPhone.</p>
+        <form id="question-form">
+            <label for="custom-text">Question</label>
+            <textarea id="custom-text" required maxlength="1000" placeholder="Enter your question"></textarea>
+            <label for="custom-kai">Is it a Kai question?</label>
+            <select id="custom-kai"><option value="no">No</option><option value="yes">Yes</option></select>
+            <label class="check-row"><input id="custom-green" type="checkbox"> Green warmup question</label>
+            <label class="check-row"><input id="custom-target" type="checkbox"> Spin the bottle for a random target</label>
+            <button class="primary" type="submit">Save question</button>
+        </form>
+        <p id="custom-status" role="status"></p>
+        <h2>Custom questions</h2>
+        <div id="custom-list"></div>
+        <button id="questions-back-btn" class="secondary">Back</button>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div class="top-row">
+            <div class="badge" id="phase-badge">Phase: Green Warmup</div>
+            <div class="badge" id="current-player-badge">Current: -</div>
+        </div>
+
+        <div class="question-card">
+            <div id="question-category" class="question-tag">Category</div>
+            <div id="question-text" class="question-text">
+                Press "Next question" to start.
+            </div>
+            <div id="target-text" class="target-text"></div>
+        </div>
+
+        <div class="controls">
+            <button id="next-question-btn" class="primary">Next Question</button>
+            <button id="skip-question-btn" class="secondary">Skip</button>
+        </div>
+
+        <div class="footer">
+            <span id="remaining-text"></span><button id="restart-btn" class="secondary">New game</button>
+        </div>
+    </div>
+</div>
+
+<div id="spin-overlay" class="overlay hidden">
+    <div class="overlay-content">
+        <h2>Spin the bottle</h2>
+        <div class="spinner-wrapper">
+            <div id="spinner-wheel" class="spinner-wheel">
+                <div class="spinner-bottle"></div>
+            </div>
+        </div>
+        <div id="spin-result" class="spin-result"></div>
+    </div>
+</div>
+
+<script src="static/questions.js"></script>
+<script src="static/script.js"></script>
+</body>
+</html>
